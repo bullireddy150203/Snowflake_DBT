@@ -1,0 +1,38 @@
+version: 2
+
+models:
+    - name: jaffleshop_customers_stage
+      description: Jaffle shop's customer model
+      columns:
+        - name: customer_id
+          description: "Primary key"
+          data_tests:
+            - unique
+            - not_null
+        - name: first_order_date
+          description: NULL when a customer hasn't placed a order
+
+    - name: stg_customers
+      description: Staging model for customers table
+      columns:
+          - name: customer_id
+            description: Primary key for this table
+            data_tests:
+                - unique
+                - not_null
+
+    - name: stg_orders
+      description: Staging model for orders table
+      columns:
+          - name: customer_id
+            description: Primary key
+            data_tests:
+              - relationships:
+                  to: ref('stg_customers')
+                  field: customer_id
+              - not_null
+          - name: status
+            description: order status
+            data_tests:
+              - accepted_values:
+                  values: ['placed', 'shipped', 'completed', 'return']
